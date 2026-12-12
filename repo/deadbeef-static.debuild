@@ -1,5 +1,5 @@
 deadbeef-static__version-pre() {
-    download_url=$(curl -s https://deadbeef.sourceforge.io/download.html | grep 'universal deb package amd64' | awk -F'"' '{ print $2 }')
+    download_url=$(curl -s https://deadbeef.sourceforge.io/download.html | grep -Ee 'deadbeef-static_.+_amd64\.deb' | awk -F'"' '{ print $2 }')
     echo "$download_url" > download_url.txt
     echo "$download_url" | awk -F'/' '{ print $10 }' | awk -F'_' '{ print $2 }'
 }
